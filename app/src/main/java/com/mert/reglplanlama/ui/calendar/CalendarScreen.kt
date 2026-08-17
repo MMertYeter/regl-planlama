@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IconButton
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -183,7 +182,7 @@ private fun CalendarGrid(
         Spacer(Modifier.height(8.dp))
         LazyVerticalGrid(
             columns = GridCells.Fixed(7),
-            modifier = Modifier.height(((daysInMonth + leadingEmptyCells) / 7 + 1) * 48.dp)
+            modifier = Modifier.height(48.dp * ((daysInMonth + leadingEmptyCells) / 7 + 1))
         ) {
             items(leadingEmptyCells) { Box(Modifier.aspectRatio(1f)) }
             items(daysInMonth) { index ->
