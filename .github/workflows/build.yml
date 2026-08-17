@@ -5,6 +5,10 @@ on:
     branches: [ "main" ]
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,7 +27,21 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        id: build
+        run: ./gradlew assembleDebug --stacktrace > build-output.log 2>&1
+        continue-on-error: true
+
+      - name: Report failure log as issue (temp CI debugging)
+        if: steps.build.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tail -c 60000 build-output.log > tail.log
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "CI debug: build failure $(date -u +%FT%TZ)" --body-file tail.log
+
+      - name: Fail job if build failed
+        if: steps.build.outcome == 'failure'
+        run: exit 1
 
       - name: Upload APK artifact
         if: success()
