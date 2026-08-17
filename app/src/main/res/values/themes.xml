@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.ReglPlanlama" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FDF8F4</item>
+        <item name="android:windowBackground">#FDF8F4</item>
+    </style>
+</resources>
